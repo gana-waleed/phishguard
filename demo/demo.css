@@ -1,0 +1,460 @@
+/*
+ * PhishGuard demo styles. The look is neutral on purpose, so the portfolio can
+ * restyle its embed. Colours are tokens with light and dark variants. Add
+ * ?theme=light or ?theme=dark to the page URL to force one.
+ */
+
+:root {
+  --bg: #f7f7f8;
+  --surface: #ffffff;
+  --text: #1b1c1f;
+  --muted: #5b5e66;
+  --border: #d9dbe0;
+  --accent: #2f5bd3;
+  --accent-text: #ffffff;
+  --focus: #2f5bd3;
+  --code-bg: #f0f1f4;
+
+  --sev-info: #5b5e66;
+  --sev-low: #1f6f8b;
+  --sev-medium: #9a5b00;
+  --sev-high: #b42318;
+
+  --verdict-low: #1e7a46;
+  --verdict-medium: #9a5b00;
+  --verdict-high: #b42318;
+
+  --radius: 10px;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111215;
+    --surface: #1a1c20;
+    --text: #e8e9ec;
+    --muted: #a3a7b0;
+    --border: #33363d;
+    --accent: #7c9cf5;
+    --accent-text: #0d0f14;
+    --focus: #9db4ff;
+    --code-bg: #24262c;
+
+    --sev-info: #a3a7b0;
+    --sev-low: #6cc3df;
+    --sev-medium: #f2b15c;
+    --sev-high: #ff8a80;
+
+    --verdict-low: #5fd38d;
+    --verdict-medium: #f2b15c;
+    --verdict-high: #ff8a80;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #111215;
+  --surface: #1a1c20;
+  --text: #e8e9ec;
+  --muted: #a3a7b0;
+  --border: #33363d;
+  --accent: #7c9cf5;
+  --accent-text: #0d0f14;
+  --focus: #9db4ff;
+  --code-bg: #24262c;
+
+  --sev-info: #a3a7b0;
+  --sev-low: #6cc3df;
+  --sev-medium: #f2b15c;
+  --sev-high: #ff8a80;
+
+  --verdict-low: #5fd38d;
+  --verdict-medium: #f2b15c;
+  --verdict-high: #ff8a80;
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Author "display" rules would otherwise override the hidden attribute. */
+[hidden] {
+  display: none !important;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif;
+}
+
+.wrap {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 32px 16px 48px;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  line-height: 1.25;
+  margin: 0;
+}
+
+h1 {
+  font-size: 1.75rem;
+  letter-spacing: -0.01em;
+}
+
+h2 {
+  font-size: 1.1rem;
+  margin-bottom: 8px;
+}
+
+h3 {
+  font-size: 1rem;
+  margin: 24px 0 8px;
+}
+
+p {
+  margin: 0;
+}
+
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 0.9em;
+  background: var(--code-bg);
+  padding: 1px 6px;
+  border-radius: 4px;
+  /* Long or hostile URLs must wrap instead of stretching the layout. */
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.intro {
+  margin-bottom: 24px;
+}
+
+.lede {
+  margin-top: 6px;
+  font-size: 1.05rem;
+}
+
+.note,
+.hint {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.note {
+  margin-top: 8px;
+}
+
+/* ---- Form ---- */
+
+.analyze {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+}
+
+.analyze label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.input-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.input-row input {
+  flex: 1 1 260px;
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px 12px;
+  font: inherit;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 0.95rem;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.input-row input[aria-invalid="true"] {
+  border-color: var(--sev-high);
+}
+
+.hint {
+  margin-top: 6px;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  min-height: 44px;
+  border-radius: 8px;
+}
+
+button.primary {
+  padding: 8px 20px;
+  font-weight: 600;
+  color: var(--accent-text);
+  background: var(--accent);
+  border: 1px solid var(--accent);
+}
+
+button.primary:hover {
+  filter: brightness(1.08);
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* ---- Examples ---- */
+
+.examples-section {
+  margin-top: 24px;
+}
+
+.examples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+button.example {
+  padding: 6px 12px;
+  font-size: 0.9rem;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+button.example:hover {
+  border-color: var(--accent);
+}
+
+/* ---- Status ---- */
+
+.status {
+  min-height: 1.5em;
+  margin: 16px 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* ---- Result ---- */
+
+.result {
+  margin-top: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  --verdict: var(--verdict-low);
+}
+
+.result[data-verdict="medium"] {
+  --verdict: var(--verdict-medium);
+}
+
+.result[data-verdict="high"] {
+  --verdict: var(--verdict-high);
+}
+
+.summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 24px;
+}
+
+.gauge {
+  width: 160px;
+  height: auto;
+  flex: 0 0 auto;
+}
+
+.gauge-track,
+.gauge-fill {
+  fill: none;
+  stroke-width: 12;
+  stroke-linecap: round;
+}
+
+.gauge-track {
+  stroke: var(--border);
+}
+
+.gauge-fill {
+  stroke: var(--verdict);
+  transition: stroke-dashoffset 0.5s ease-out;
+}
+
+.gauge-score {
+  fill: var(--text);
+  font-size: 26px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+
+.gauge-max {
+  fill: var(--muted);
+  font-size: 9px;
+  text-anchor: middle;
+}
+
+.verdict-box {
+  flex: 1 1 240px;
+}
+
+.verdict {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--verdict);
+}
+
+/* Shape marker, so the verdict never relies on colour alone. */
+.verdict::before {
+  content: "●";
+  margin-right: 8px;
+}
+
+.result[data-verdict="medium"] .verdict::before {
+  content: "▲";
+}
+
+.result[data-verdict="high"] .verdict::before {
+  content: "■";
+}
+
+.advice {
+  margin-top: 4px;
+}
+
+.details {
+  display: grid;
+  gap: 6px;
+  margin: 20px 0 0;
+  font-size: 0.9rem;
+}
+
+.details div {
+  display: grid;
+  grid-template-columns: minmax(0, 150px) minmax(0, 1fr);
+  gap: 8px;
+}
+
+.details dt {
+  color: var(--muted);
+}
+
+.details dd {
+  margin: 0;
+  min-width: 0;
+}
+
+@media (max-width: 480px) {
+  .details div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+}
+
+/* ---- Findings ---- */
+
+.findings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.finding {
+  --sev: var(--sev-info);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--sev);
+  border-radius: 8px;
+  padding: 10px 12px;
+  background: var(--bg);
+}
+
+.finding[data-severity="low"] {
+  --sev: var(--sev-low);
+}
+
+.finding[data-severity="medium"] {
+  --sev: var(--sev-medium);
+}
+
+.finding[data-severity="high"] {
+  --sev: var(--sev-high);
+}
+
+.finding-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+}
+
+.badge {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--sev);
+}
+
+.weight {
+  font-size: 0.8rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.finding-title {
+  font-size: 1rem;
+  margin-top: 2px;
+  overflow-wrap: anywhere;
+}
+
+.finding-text {
+  margin-top: 4px;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+/* ---- Footer ---- */
+
+.footer {
+  margin-top: 32px;
+  color: var(--muted);
+  font-size: 0.85rem;
+  display: grid;
+  gap: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gauge-fill {
+    transition: none;
+  }
+}

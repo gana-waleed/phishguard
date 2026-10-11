@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--
+    Strict Content Security Policy. The page may load only its own script and
+    stylesheet, may not connect anywhere, and may not submit forms. Trusted
+    Types forbid string-to-HTML sinks such as innerHTML. No inline code is
+    allowed, which is why the CSS and JS are separate files.
+    (frame-ancestors cannot be set from a <meta> tag. Set it as an HTTP header
+    if the host needs to control who may embed this page.)
+  -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="PhishGuard: an explainable, static phishing-URL risk analyzer by Gana Waleed.">
+  <title>PhishGuard Demo</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="demo.css">
+  <script type="module" src="demo.js"></script>
+</head>
+<body>
+  <main class="wrap">
+    <header class="intro">
+      <h1>PhishGuard</h1>
+      <p class="lede">Paste a link to see <em>why</em> it does or doesn't look like phishing.</p>
+      <p class="note"><strong>Static analysis only.</strong> The link is never opened, fetched or sent anywhere. Everything runs inside this page.</p>
+    </header>
+
+    <form id="analyze-form" class="analyze" novalidate>
+      <label for="url-input">Link to check</label>
+      <div class="input-row">
+        <input id="url-input" name="url" type="text" inputmode="url" maxlength="8192"
+               autocomplete="off" autocapitalize="off" spellcheck="false"
+               placeholder="paypal.com.account-verify.example/signin"
+               aria-describedby="input-hint">
+        <button type="submit" class="primary">Analyze</button>
+      </div>
+      <p id="input-hint" class="hint">With or without http://. Nothing is visited.</p>
+    </form>
+
+    <section class="examples-section" aria-labelledby="examples-heading">
+      <h2 id="examples-heading">Try an example</h2>
+      <p class="hint">Examples use reserved test domains (.example, .test) or harmless addresses.</p>
+      <div class="examples">
+        <button type="button" class="example" data-url="https://www.example.com/">Plain site</button>
+        <button type="button" class="example" data-url="https://mail.google.com/mail/u/0/">Real Google subdomain</button>
+        <button type="button" class="example" data-url="https://münchen.example/">International domain</button>
+        <button type="button" class="example" data-url="http://paypal.com.account-verify.example/signin">Brand in subdomain</button>
+        <button type="button" class="example" data-url="paypa1.test/login">Typo-squat (1 for l)</button>
+        <button type="button" class="example" data-url="https://rnicrosoft.test/">rn pretending to be m</button>
+        <button type="button" class="example" data-url="https://xn--pypal-4ve.test/">Cyrillic homograph</button>
+        <button type="button" class="example" data-url="https://xn--80ak6aa92e.test/">All-Cyrillic “apple”</button>
+        <button type="button" class="example" data-url="https://www.google.com@login-verify.example/">The @ trick</button>
+        <button type="button" class="example" data-url="http://3232235777/">IP as one number</button>
+        <button type="button" class="example" data-url="http://files.example/invoice.pdf.exe">Disguised download</button>
+        <button type="button" class="example" data-url="javascript:alert(document.cookie)">javascript: link</button>
+      </div>
+    </section>
+
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+
+    <section id="result" class="result" hidden aria-labelledby="result-heading">
+      <h2 id="result-heading">Result</h2>
+
+      <div class="summary">
+        <svg class="gauge" viewBox="0 0 120 74" aria-hidden="true" focusable="false">
+          <path class="gauge-track" d="M10 62 A50 50 0 0 1 110 62" pathLength="100"></path>
+          <path id="gauge-fill" class="gauge-fill" d="M10 62 A50 50 0 0 1 110 62" pathLength="100"
+                stroke-dasharray="100 100" stroke-dashoffset="100"></path>
+          <text id="gauge-score" class="gauge-score" x="60" y="56">0</text>
+          <text class="gauge-max" x="60" y="72">out of 100</text>
+        </svg>
+        <div class="verdict-box">
+          <p id="verdict" class="verdict"></p>
+          <p id="advice" class="advice"></p>
+        </div>
+      </div>
+
+      <dl class="details">
+        <div><dt>Analysed as</dt><dd><code id="detail-normalized"></code></dd></div>
+        <div><dt>Hostname</dt><dd><code id="detail-hostname"></code></dd></div>
+        <div id="detail-unicode-row" hidden><dt>Reads as</dt><dd><code id="detail-unicode"></code></dd></div>
+        <div><dt>Registered domain</dt><dd><code id="detail-registered"></code></dd></div>
+      </dl>
+
+      <h3 id="findings-heading">Why</h3>
+      <ol id="findings" class="findings" aria-labelledby="findings-heading"></ol>
+      <p id="no-findings" class="hint" hidden>No warning signs found. Static checks cannot prove a link is safe, so still look at the domain before you sign in anywhere.</p>
+    </section>
+
+    <footer class="footer">
+      <p>Heuristics can be wrong in both directions. They miss well-made fakes and sometimes flag honest sites. This is a learning tool, not a replacement for your browser's built-in protection (such as Google Safe Browsing).</p>
+      <p>PhishGuard by Gana Waleed · MIT licence</p>
+    </footer>
+  </main>
+</body>
+</html>

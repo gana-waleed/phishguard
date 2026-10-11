@@ -1,0 +1,28 @@
+{
+  "name": "phishguard",
+  "version": "1.0.0",
+  "description": "Explainable, static phishing-URL risk analyzer. Zero dependencies; the same ES module runs in the browser and in Node 18+.",
+  "type": "module",
+  "main": "src/phishguard.js",
+  "exports": "./src/phishguard.js",
+  "bin": {
+    "phishguard": "bin/phishguard.js"
+  },
+  "scripts": {
+    "test": "node --test",
+    "demo": "node scripts/serve.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "phishing",
+    "security",
+    "url",
+    "homograph",
+    "punycode",
+    "typosquatting"
+  ],
+  "author": "Gana Waleed",
+  "license": "MIT"
+}
