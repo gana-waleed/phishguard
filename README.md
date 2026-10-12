@@ -1,5 +1,7 @@
 # PhishGuard
 
+[![CI](https://github.com/gana-waleed/phishguard/actions/workflows/ci.yml/badge.svg)](https://github.com/gana-waleed/phishguard/actions/workflows/ci.yml) ![License: MIT](https://img.shields.io/badge/license-MIT-063a78) [![Portfolio](https://img.shields.io/badge/portfolio-gana--waleed.vercel.app-0c4486)](https://gana-waleed.vercel.app) [![More projects](https://img.shields.io/badge/more%20projects-%40gana--waleed-04305f)](https://github.com/gana-waleed)
+
 **An explainable phishing-URL risk analyzer. It tells you *why* a link looks dangerous, not just *that* it does.**
 
 PhishGuard reads a URL the way a careful security analyst would. It checks for brand names in the wrong place, look-alike letters from other alphabets, disguised IP addresses, the `@` trick and more. Each finding comes with a plain-English explanation. It uses static analysis only and never opens the link, so it is safe to run on anything.
@@ -39,7 +41,8 @@ Most protections show a red page or nothing at all. That stops one link but does
 ## Quick start
 
 ```bash
-cd projects/phishguard
+git clone https://github.com/gana-waleed/phishguard
+cd phishguard
 
 npm test                                    # runs the test suite (node --test), no install needed
 node bin/phishguard.js "paypal.com.account-verify.example/signin"
