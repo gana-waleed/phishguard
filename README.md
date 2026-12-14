@@ -6,7 +6,7 @@
 
 PhishGuard reads a URL the way a careful security analyst would. It checks for brand names in the wrong place, look-alike letters from other alphabets, disguised IP addresses, the `@` trick and more. Each finding comes with a plain-English explanation. It uses static analysis only and never opens the link, so it is safe to run on anything.
 
-> Part of the portfolio of **Gana Waleed**, Computer Engineering student at the Egyptian Chinese University (class of 2027).
+> Part of the portfolio of **Gana Waleed**, Software Engineering student at the Egyptian Chinese University (class of 2027).
 > Theme: *cybersecurity + embedded systems: securing systems from the transistor to the browser.*
 > This project is the **application / user-security** layer: it secures the moment a human decides whether to click.
 
@@ -259,7 +259,7 @@ New to the internals? Start with **[docs/HOW-IT-WORKS.md](docs/HOW-IT-WORKS.md)*
 
 ## Author
 
-**Gana Waleed**, Computer Engineering, Egyptian Chinese University (class of 2027).
+**Gana Waleed**, Software Engineering, Egyptian Chinese University (class of 2027).
 
 ## License
 
